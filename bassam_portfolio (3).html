@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Bassam Mashal – AI Automation</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#05070f;--glass:rgba(255,255,255,0.04);--gb:rgba(255,255,255,0.08);--p:#a78bfa;--p2:#7c3aed;--cyan:#22d3ee;--text:#f1f5f9;--muted:#94a3b8;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;overflow-x:hidden;}
+#c3d{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 3rem;background:rgba(5,7,15,.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--gb);}
+.logo{font-size:1.1rem;font-weight:800;letter-spacing:.05em;background:linear-gradient(135deg,var(--p),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nl{display:flex;gap:2rem;}.nl a{color:var(--muted);text-decoration:none;font-size:.88rem;transition:color .2s;}.nl a:hover{color:var(--text);}
+.nav-connect-btn{display:flex;align-items:center;gap:8px;padding:.5rem 1.2rem;border-radius:999px;background:linear-gradient(135deg,var(--p2),#0e7490);color:#fff;text-decoration:none;font-size:.82rem;font-weight:700;border:1px solid rgba(167,139,250,.3);transition:transform .2s,box-shadow .2s;}
+.nav-connect-btn:hover{transform:translateY(-2px);box-shadow:0 6px 30px rgba(124,58,237,.4);}
+.nav-connect-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px #4ade80;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+section{position:relative;z-index:1;}
+.inner{max-width:1100px;margin:0 auto;}
+.slb{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-bottom:.6rem;}
+.stl{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;margin-bottom:1.5rem;}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .75s ease,transform .75s ease;}
+.rv.left{transform:translateX(-40px);}.rv.right{transform:translateX(40px);}.rv.scale{transform:scale(.92);}
+.rv.vis{opacity:1;transform:none;}
+.rv.d1{transition-delay:.1s;}.rv.d2{transition-delay:.2s;}.rv.d3{transition-delay:.3s;}.rv.d4{transition-delay:.4s;}.rv.d5{transition-delay:.5s;}
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem;}
+.hook-badge{display:inline-flex;align-items:center;gap:8px;padding:.4rem 1rem;border-radius:999px;background:rgba(124,58,237,.15);border:1px solid rgba(167,139,250,.25);font-size:.75rem;letter-spacing:.1em;color:var(--p);text-transform:uppercase;margin-bottom:1.5rem;opacity:0;animation:fadeUp .7s .1s forwards;}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--p);animation:blink 2s infinite;}
+h1{font-size:clamp(2.6rem,6vw,5rem);font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-bottom:1.2rem;opacity:0;animation:fadeUp .9s .3s forwards;}
+.g{background:linear-gradient(135deg,#fff 0%,var(--p) 45%,var(--cyan) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-hook{font-size:clamp(1.1rem,2.5vw,1.45rem);color:var(--muted);max-width:640px;margin:0 auto 2.5rem;line-height:1.65;opacity:0;animation:fadeUp .9s .7s forwards;}
+.hero-hook strong{color:var(--text);}
+.hero-btns{opacity:0;animation:fadeUp .9s .9s forwards;}
+.bp{padding:.9rem 2.2rem;border-radius:999px;font-size:1rem;font-weight:700;background:linear-gradient(135deg,var(--p2),#1d4ed8);color:#fff;text-decoration:none;border:1px solid rgba(167,139,250,.3);transition:transform .2s,box-shadow .2s;}
+.bp:hover{transform:translateY(-3px);box-shadow:0 8px 40px rgba(124,58,237,.45);}
+.trust{margin-top:3rem;opacity:0;animation:fadeUp .9s 1.1s forwards;display:flex;flex-direction:column;align-items:center;gap:.6rem;}
+.tl{font-size:.72rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;}
+.tp{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;}
+.pill{padding:.25rem .8rem;border-radius:999px;font-size:.72rem;font-weight:600;background:rgba(255,255,255,.05);border:1px solid var(--gb);color:var(--muted);}
+.scue{margin-top:3.5rem;opacity:0;animation:fadeUp .9s 1.3s forwards;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:.7rem;letter-spacing:.08em;}
+.sline{width:1px;height:48px;background:linear-gradient(to bottom,var(--p),transparent);animation:grow 2s ease-in-out infinite;}
+@keyframes grow{0%{transform:scaleY(0);transform-origin:top;opacity:0;}50%{opacity:1;}100%{transform:scaleY(1);transform-origin:bottom;opacity:0;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+#impact{padding:5rem 2rem;background:linear-gradient(180deg,transparent,rgba(124,58,237,.05),transparent);}
+.chart-wrap{background:var(--glass);border:1px solid var(--gb);border-radius:24px;padding:2.5rem;backdrop-filter:blur(10px);margin-bottom:2rem;}
+.chart-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:1rem;}
+.chart-title{font-size:1rem;font-weight:700;}
+.chart-legend{display:flex;gap:1.5rem;}
+.leg{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted);}
+.leg-dot{width:10px;height:10px;border-radius:50%;}
+#profitChart{width:100%;height:260px;}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem;}
+.kpi{background:var(--glass);border:1px solid var(--gb);border-radius:18px;padding:1.75rem;backdrop-filter:blur(10px);text-align:center;transition:transform .3s,border-color .3s;}
+.kpi:hover{transform:translateY(-5px);border-color:rgba(167,139,250,.35);}
+.kpi-num{font-size:2.6rem;font-weight:900;background:linear-gradient(135deg,var(--p),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;}
+.kpi-label{font-size:.82rem;color:var(--muted);margin-top:.4rem;line-height:1.4;}
+.kpi-badge{display:inline-block;margin-top:.6rem;padding:.15rem .6rem;border-radius:999px;font-size:.68rem;font-weight:700;background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.2);}
+#about{padding:5rem 2rem;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center;}
+.about-text{color:var(--muted);line-height:1.85;}.about-text p{margin-bottom:1rem;}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.sc{background:var(--glass);border:1px solid var(--gb);border-radius:16px;padding:1.5rem;text-align:center;backdrop-filter:blur(10px);transition:transform .3s,border-color .3s;}
+.sc:hover{transform:translateY(-4px);border-color:rgba(167,139,250,.35);}
+.sn{font-size:2rem;font-weight:900;background:linear-gradient(135deg,var(--p),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.sl{font-size:.78rem;color:var(--muted);margin-top:.25rem;}
+#services{padding:5rem 2rem;background:linear-gradient(180deg,transparent,rgba(124,58,237,.04),transparent);}
+.svgg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2.5rem;}
+.svc{background:var(--glass);border:1px solid var(--gb);border-radius:20px;padding:2rem;backdrop-filter:blur(10px);transition:transform .3s,border-color .3s;position:relative;overflow:hidden;}
+.svc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--p2),var(--cyan));opacity:0;transition:opacity .3s;}
+.svc:hover{transform:translateY(-5px);border-color:rgba(167,139,250,.3);}.svc:hover::before{opacity:1;}
+.sicon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,rgba(124,58,237,.2),rgba(34,211,238,.2));border:1px solid rgba(167,139,250,.2);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1.25rem;}
+.svct{font-size:1rem;font-weight:700;margin-bottom:.5rem;}.svcd{font-size:.85rem;color:var(--muted);line-height:1.7;}
+#projects{padding:5rem 2rem;}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:2.5rem;}
+.pc{background:var(--glass);border:1px solid var(--gb);border-radius:20px;overflow:hidden;backdrop-filter:blur(10px);transition:transform .3s,border-color .3s;cursor:pointer;}
+.pc:hover{transform:translateY(-5px);border-color:rgba(34,211,238,.4);box-shadow:0 0 30px rgba(34,211,238,.08);}
+.pt2{height:180px;overflow:hidden;position:relative;border-bottom:1px solid var(--gb);}
+.pt2-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(5,7,15,.8));display:flex;align-items:flex-end;padding:.75rem 1rem;}
+.view-badge{font-size:.7rem;font-weight:700;padding:.25rem .7rem;border-radius:999px;background:rgba(34,211,238,.15);color:var(--cyan);border:1px solid rgba(34,211,238,.3);letter-spacing:.05em;}
+.pb{padding:1.5rem;}
+.ptags{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.7rem;}
+.tag{font-size:.68rem;padding:.2rem .55rem;border-radius:999px;background:rgba(124,58,237,.15);color:var(--p);border:1px solid rgba(167,139,250,.2);font-weight:600;}
+.ptt{font-size:1rem;font-weight:700;margin-bottom:.4rem;}.pdd{font-size:.83rem;color:var(--muted);line-height:1.6;}
+.pc-cta{display:flex;align-items:center;gap:6px;margin-top:1rem;font-size:.82rem;font-weight:600;color:var(--cyan);}
+#contact{padding:5rem 2rem 9rem;}
+.cbox{max-width:680px;margin:0 auto;text-align:center;background:var(--glass);border:1px solid var(--gb);border-radius:24px;padding:3.5rem 2.5rem;backdrop-filter:blur(20px);position:relative;overflow:hidden;}
+.cbox::before{content:'';position:absolute;inset:-1px;border-radius:24px;background:linear-gradient(135deg,rgba(124,58,237,.2),rgba(34,211,238,.1));z-index:-1;}
+.ct{font-size:2.2rem;font-weight:900;margin-bottom:.6rem;}
+.cs{color:var(--muted);margin-bottom:2rem;}
+.cl-wrap{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.cl{display:flex;align-items:center;gap:8px;padding:.7rem 1.4rem;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--gb);color:var(--text);text-decoration:none;font-size:.88rem;font-weight:500;transition:border-color .2s,background .2s,transform .2s;}
+.cl:hover{border-color:var(--p);background:rgba(124,58,237,.1);transform:translateY(-2px);}
+footer{text-align:center;padding:2rem;color:var(--muted);font-size:.78rem;border-top:1px solid var(--gb);position:relative;z-index:1;}
+.modal-overlay{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;pointer-events:none;transition:opacity .3s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:#0c0f1e;border:1px solid var(--gb);border-radius:24px;width:100%;max-width:820px;max-height:90vh;overflow-y:auto;position:relative;transform:translateY(30px) scale(.97);transition:transform .35s cubic-bezier(.34,1.56,.64,1);}
+.modal-overlay.open .modal{transform:translateY(0) scale(1);}
+.modal::-webkit-scrollbar{width:4px;}.modal::-webkit-scrollbar-thumb{background:var(--gb);border-radius:4px;}
+.modal-hero{height:220px;overflow:hidden;position:relative;border-radius:24px 24px 0 0;}
+.modal-hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,7,15,.3),rgba(5,7,15,.85));}
+.modal-close{position:absolute;top:1rem;right:1rem;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid var(--gb);color:var(--text);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;z-index:10;}
+.modal-close:hover{background:rgba(255,255,255,.2);}
+.modal-body{padding:2rem 2.5rem 2.5rem;}
+.modal-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.75rem;}
+.modal-title{font-size:1.6rem;font-weight:900;margin-bottom:.4rem;}
+.modal-sub{color:var(--muted);font-size:.95rem;margin-bottom:2rem;}
+.cs-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:2rem;}
+.cs-stat{background:rgba(124,58,237,.08);border:1px solid rgba(167,139,250,.15);border-radius:14px;padding:1.1rem;text-align:center;}
+.cs-stat-num{font-size:1.6rem;font-weight:900;background:linear-gradient(135deg,var(--p),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.cs-stat-label{font-size:.72rem;color:var(--muted);margin-top:.2rem;}
+.cs-section{margin-bottom:1.75rem;}
+.cs-section-title{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);font-weight:700;margin-bottom:.85rem;display:flex;align-items:center;gap:8px;}
+.cs-section-title::after{content:'';flex:1;height:1px;background:var(--gb);}
+.cs-list{list-style:none;display:flex;flex-direction:column;gap:.55rem;}
+.cs-list li{display:flex;align-items:flex-start;gap:10px;font-size:.9rem;color:var(--muted);line-height:1.5;}
+.cs-list li::before{content:'';width:6px;height:6px;border-radius:50%;margin-top:6px;flex-shrink:0;}
+.cs-list.problem li::before{background:#f87171;}
+.cs-list.solution li::before{background:#4ade80;}
+.cs-list.results li::before{background:var(--cyan);}
+@media(max-width:768px){nav{padding:1rem 1.5rem;}.nl{display:none;}.about-grid{grid-template-columns:1fr;}}
+@media(max-width:640px){.cs-grid{grid-template-columns:1fr 1fr;}.modal-body{padding:1.5rem;}.modal-title{font-size:1.2rem;}}
+</style>
+</head>
+<body>
+<canvas id="c3d"></canvas>
+
+<nav>
+  <span class="logo" id="navName"></span>
+  <div class="nl">
+    <a href="#impact">Results</a><a href="#about">About</a>
+    <a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+  </div>
+  <a href="https://calendly.com/bassammashal775/30min" target="_blank" class="nav-connect-btn">
+    <span class="nav-connect-dot"></span>Let's Connect
+  </a>
+</nav>
+
+<section id="hero">
+  <div class="hook-badge"><span class="dot"></span>AI Automation Engineer — Available Now</div>
+  <h1>Your business runs.<br/><span class="g">I make it fly.</span></h1>
+  <p class="hero-hook">Every hour your team wastes on <strong>manual, repetitive work</strong> is money left on the table. I build AI workflows that <strong>triple your output</strong> — with half the effort.</p>
+  <div class="hero-btns">
+    <a href="https://wa.me/201015003686" target="_blank" class="bp">🚀 Let's Automate Your Business</a>
+  </div>
+  <div class="trust">
+    <span class="tl">Powered by</span>
+    <div class="tp"><span class="pill">n8n</span><span class="pill">Claude Code</span><span class="pill">Antigravity</span><span class="pill">REST APIs</span><span class="pill">AI Agents</span></div>
+  </div>
+  <div class="scue"><span>scroll to explore</span><div class="sline"></div></div>
+</section>
+
+<section id="impact">
+  <div class="inner">
+    <div style="max-width:600px;margin:0 auto 3rem;text-align:center;" class="rv">
+      <p class="slb">Real Results</p>
+      <h2 class="stl">What AI automation does<br/>to your bottom line</h2>
+      <p style="color:var(--muted);">Clients who automate consistently see the same pattern: revenue climbs, workload drops, margins expand.</p>
+    </div>
+    <div class="chart-wrap rv d1">
+      <div class="chart-header">
+        <div class="chart-title">Revenue vs. Operational Effort — Before &amp; After Automation</div>
+        <div class="chart-legend">
+          <div class="leg"><div class="leg-dot" style="background:#a78bfa;"></div>Revenue</div>
+          <div class="leg"><div class="leg-dot" style="background:#f87171;"></div>Effort / Cost</div>
+        </div>
+      </div>
+      <svg id="profitChart" viewBox="0 0 800 240" preserveAspectRatio="none"></svg>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi rv d1"><div class="kpi-num" data-target="320">0</div><div class="kpi-label">Average revenue increase after automation</div><div class="kpi-badge">↑ +320%</div></div>
+      <div class="kpi rv d2"><div class="kpi-num" data-target="75" data-suffix="%">0%</div><div class="kpi-label">Reduction in manual work hours</div><div class="kpi-badge">↓ −75% effort</div></div>
+      <div class="kpi rv d3"><div class="kpi-num" data-target="3" data-prefix="3×">3×</div><div class="kpi-label">Faster task completion vs. manual</div><div class="kpi-badge">⚡ 3× speed</div></div>
+      <div class="kpi rv d4"><div class="kpi-num" data-target="60" data-suffix="%">0%</div><div class="kpi-label">Reduction in operational costs within 90 days</div><div class="kpi-badge">↓ −60% cost</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="inner">
+    <div class="about-grid">
+      <div class="rv left">
+        <p class="slb">About Me</p>
+        <h2 class="stl">Building systems that<br/>work while you sleep</h2>
+        <div class="about-text">
+          <p>I'm Bassam — an AI Automation Engineer. I help you reclaim your time, cut operational costs, and eliminate the repetitive work that slows your business down. When you work with me, manual becomes automatic, complexity becomes clarity, and your operations run around the clock — without you having to lift a finger.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:1.5rem;">
+          <div style="background:rgba(124,58,237,.1);border:1px solid rgba(167,139,250,.2);border-radius:14px;padding:1rem;"><div style="font-size:.72rem;font-weight:700;color:var(--p);margin-bottom:.4rem;">Save time</div><div style="font-size:.82rem;color:var(--text);line-height:1.5;">Hours of manual work automated every day</div></div>
+          <div style="background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.2);border-radius:14px;padding:1rem;"><div style="font-size:.72rem;font-weight:700;color:var(--cyan);margin-bottom:.4rem;">Reduce errors</div><div style="font-size:.82rem;color:var(--text);line-height:1.5;">Intelligent systems that don't make human mistakes</div></div>
+          <div style="background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.2);border-radius:14px;padding:1rem;"><div style="font-size:.72rem;font-weight:700;color:#fbbf24;margin-bottom:.4rem;">Scale freely</div><div style="font-size:.82rem;color:var(--text);line-height:1.5;">Workflows built to grow as your business grows</div></div>
+        </div>
+      </div>
+      <div class="sg rv right">
+        <div class="sc"><div class="sn">20+</div><div class="sl">Workflows built</div></div>
+        <div class="sc"><div class="sn">100%</div><div class="sl">Client satisfaction</div></div>
+        <div class="sc"><div class="sn">3×</div><div class="sl">Avg. time saved</div></div>
+        <div class="sc"><div class="sn">AI‑first</div><div class="sl">Native approach</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="inner">
+    <p class="slb rv">What I Do</p>
+    <h2 class="stl rv">Services</h2>
+    <div class="svgg">
+      <div class="svc rv d1"><div class="sicon">⚡</div><div class="svct">Workflow Automation</div><div class="svcd">End-to-end automated workflows — from lead capture to reporting, fully hands-free.</div></div>
+      <div class="svc rv d2"><div class="sicon">🧠</div><div class="svct">AI Integration</div><div class="svcd">Embed AI models for classification, summarization, and generation inside your systems.</div></div>
+      <div class="svc rv d3"><div class="sicon">🔌</div><div class="svct">System Integration</div><div class="svcd">Connect apps, databases, and APIs so data flows automatically where it's needed.</div></div>
+      <div class="svc rv d4"><div class="sicon">🤖</div><div class="svct">AI Agent Design</div><div class="svcd">Autonomous agents that research, decide, and act on complex multi-step tasks.</div></div>
+      <div class="svc rv d5"><div class="sicon">📈</div><div class="svct">Automation Consulting</div><div class="svcd">Audit operations, find automation opportunities, create a high-ROI roadmap.</div></div>
+      <div class="svc rv d5"><div class="sicon">🛠️</div><div class="svct">Maintenance &amp; Support</div><div class="svcd">Ongoing monitoring and improvements to keep your stack running as you grow.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="inner">
+    <p class="slb rv">Portfolio</p>
+    <h2 class="stl rv">Featured Projects</h2>
+    <div class="pg">
+      <div class="pc rv d1" onclick="openModal('p1')">
+        <div class="pt2"><svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;background:linear-gradient(135deg,#0c0f1e,#1a0a2e);"><defs><marker id="a1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a78bfa"/></marker></defs><rect x="10" y="65" width="60" height="30" rx="6" fill="rgba(124,58,237,.25)" stroke="#a78bfa" stroke-width="1"/><text x="40" y="83" text-anchor="middle" font-size="8" fill="#a78bfa" font-weight="600">Webhook</text><line x1="70" y1="80" x2="90" y2="80" stroke="#a78bfa" stroke-width="1" marker-end="url(#a1)"/><rect x="90" y="65" width="60" height="30" rx="6" fill="rgba(124,58,237,.25)" stroke="#a78bfa" stroke-width="1"/><text x="120" y="83" text-anchor="middle" font-size="8" fill="#a78bfa" font-weight="600">AI Qualify</text><line x1="150" y1="80" x2="170" y2="80" stroke="#a78bfa" stroke-width="1" marker-end="url(#a1)"/><rect x="170" y="65" width="60" height="30" rx="6" fill="rgba(34,211,238,.2)" stroke="#22d3ee" stroke-width="1"/><text x="200" y="83" text-anchor="middle" font-size="8" fill="#22d3ee" font-weight="600">Score Lead</text><line x1="230" y1="80" x2="250" y2="80" stroke="#22d3ee" stroke-width="1" marker-end="url(#a1)"/><rect x="250" y="50" width="60" height="25" rx="6" fill="rgba(74,222,128,.15)" stroke="#4ade80" stroke-width="1"/><text x="280" y="66" text-anchor="middle" font-size="7.5" fill="#4ade80" font-weight="600">Hot Email</text><rect x="250" y="95" width="60" height="25" rx="6" fill="rgba(251,191,36,.15)" stroke="#fbbf24" stroke-width="1"/><text x="280" y="111" text-anchor="middle" font-size="7.5" fill="#fbbf24" font-weight="600">Warm Email</text><line x1="310" y1="62" x2="330" y2="62" stroke="#4ade80" stroke-width="1" marker-end="url(#a1)"/><rect x="330" y="50" width="55" height="25" rx="6" fill="rgba(124,58,237,.2)" stroke="#a78bfa" stroke-width="1"/><text x="357" y="66" text-anchor="middle" font-size="7.5" fill="#a78bfa" font-weight="600">CRM Sync</text></svg><div class="pt2-overlay"><span class="view-badge">View Case Study →</span></div></div>
+        <div class="pb"><div class="ptags"><span class="tag">Lead Automation</span><span class="tag">AI Emails</span><span class="tag">CRM Sync</span></div><div class="ptt">AI-Powered Lead Nurturing System</div><div class="pdd">Automated follow-ups that increased lead response rate by 35% with zero manual effort.</div><div class="pc-cta">View Case Study <span>→</span></div></div>
+      </div>
+      <div class="pc rv d2" onclick="openModal('p2')">
+        <div class="pt2"><svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;background:linear-gradient(135deg,#05070f,#0a1628);"><defs><marker id="a2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#22d3ee"/></marker></defs><rect x="8" y="65" width="55" height="28" rx="6" fill="rgba(34,211,238,.2)" stroke="#22d3ee" stroke-width="1"/><text x="35" y="82" text-anchor="middle" font-size="7.5" fill="#22d3ee" font-weight="600">Scheduler</text><line x1="63" y1="79" x2="78" y2="50" stroke="#22d3ee" stroke-width="1"/><line x1="63" y1="79" x2="78" y2="79" stroke="#22d3ee" stroke-width="1"/><line x1="63" y1="79" x2="78" y2="108" stroke="#22d3ee" stroke-width="1"/><rect x="78" y="36" width="60" height="28" rx="6" fill="rgba(96,165,250,.2)" stroke="#60a5fa" stroke-width="1"/><text x="108" y="53" text-anchor="middle" font-size="7.5" fill="#60a5fa" font-weight="600">Analytics</text><rect x="78" y="65" width="60" height="28" rx="6" fill="rgba(74,222,128,.15)" stroke="#4ade80" stroke-width="1"/><text x="108" y="82" text-anchor="middle" font-size="7.5" fill="#4ade80" font-weight="600">Sheets</text><rect x="78" y="94" width="60" height="28" rx="6" fill="rgba(251,191,36,.15)" stroke="#fbbf24" stroke-width="1"/><text x="108" y="111" text-anchor="middle" font-size="7.5" fill="#fbbf24" font-weight="600">HubSpot</text><line x1="138" y1="50" x2="175" y2="79" stroke="#60a5fa" stroke-width="1" marker-end="url(#a2)"/><line x1="138" y1="79" x2="175" y2="79" stroke="#4ade80" stroke-width="1" marker-end="url(#a2)"/><line x1="138" y1="108" x2="175" y2="79" stroke="#fbbf24" stroke-width="1" marker-end="url(#a2)"/><rect x="175" y="65" width="60" height="28" rx="6" fill="rgba(124,58,237,.25)" stroke="#a78bfa" stroke-width="1"/><text x="205" y="82" text-anchor="middle" font-size="7.5" fill="#a78bfa" font-weight="600">AI Analyze</text><line x1="235" y1="79" x2="255" y2="79" stroke="#a78bfa" stroke-width="1" marker-end="url(#a2)"/><rect x="255" y="65" width="60" height="28" rx="6" fill="rgba(34,211,238,.2)" stroke="#22d3ee" stroke-width="1"/><text x="285" y="82" text-anchor="middle" font-size="7.5" fill="#22d3ee" font-weight="600">Format</text><line x1="315" y1="75" x2="335" y2="60" stroke="#22d3ee" stroke-width="1"/><line x1="315" y1="83" x2="335" y2="98" stroke="#22d3ee" stroke-width="1"/><rect x="335" y="48" width="55" height="25" rx="6" fill="rgba(96,165,250,.2)" stroke="#60a5fa" stroke-width="1"/><text x="362" y="64" text-anchor="middle" font-size="7.5" fill="#60a5fa" font-weight="600">Slack</text><rect x="335" y="88" width="55" height="25" rx="6" fill="rgba(74,222,128,.15)" stroke="#4ade80" stroke-width="1"/><text x="362" y="104" text-anchor="middle" font-size="7.5" fill="#4ade80" font-weight="600">Dashboard</text></svg><div class="pt2-overlay"><span class="view-badge">View Case Study →</span></div></div>
+        <div class="pb"><div class="ptags"><span class="tag">Data Pipeline</span><span class="tag">Auto Reporting</span><span class="tag">AI Analysis</span></div><div class="ptt">BI Pipeline Automation</div><div class="pdd">Data aggregation from 5+ sources pushed as daily reports automatically.</div><div class="pc-cta">View Case Study <span>→</span></div></div>
+      </div>
+      <div class="pc rv d3" onclick="openModal('p3')">
+        <div class="pt2"><svg viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;background:linear-gradient(135deg,#070510,#0f0a1e);"><defs><marker id="a3" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a78bfa"/></marker></defs><rect x="8" y="66" width="55" height="28" rx="6" fill="rgba(34,211,238,.2)" stroke="#22d3ee" stroke-width="1"/><text x="35" y="83" text-anchor="middle" font-size="7.5" fill="#22d3ee" font-weight="600">Telegram</text><line x1="63" y1="80" x2="83" y2="80" stroke="#a78bfa" stroke-width="1" marker-end="url(#a3)"/><rect x="83" y="66" width="60" height="28" rx="6" fill="rgba(124,58,237,.25)" stroke="#a78bfa" stroke-width="1"/><text x="113" y="83" text-anchor="middle" font-size="7.5" fill="#a78bfa" font-weight="600">Validate</text><line x1="143" y1="80" x2="163" y2="80" stroke="#a78bfa" stroke-width="1" marker-end="url(#a3)"/><rect x="163" y="55" width="70" height="50" rx="8" fill="rgba(124,58,237,.3)" stroke="#a78bfa" stroke-width="1.5"/><text x="198" y="76" text-anchor="middle" font-size="8" fill="#a78bfa" font-weight="700">AI Agent</text><text x="198" y="90" text-anchor="middle" font-size="7" fill="#94a3b8">Research</text><line x1="233" y1="80" x2="255" y2="80" stroke="#a78bfa" stroke-width="1" marker-end="url(#a3)"/><rect x="255" y="66" width="60" height="28" rx="6" fill="rgba(74,222,128,.15)" stroke="#4ade80" stroke-width="1"/><text x="285" y="83" text-anchor="middle" font-size="7.5" fill="#4ade80" font-weight="600">Report</text><line x1="315" y1="80" x2="335" y2="68" stroke="#4ade80" stroke-width="1"/><line x1="315" y1="80" x2="335" y2="95" stroke="#4ade80" stroke-width="1"/><rect x="335" y="55" width="55" height="24" rx="5" fill="rgba(34,211,238,.15)" stroke="#22d3ee" stroke-width="1"/><text x="362" y="70" text-anchor="middle" font-size="7" fill="#22d3ee">Telegram</text><rect x="335" y="85" width="55" height="24" rx="5" fill="rgba(74,222,128,.12)" stroke="#4ade80" stroke-width="1"/><text x="362" y="100" text-anchor="middle" font-size="7" fill="#4ade80">Notion</text></svg><div class="pt2-overlay"><span class="view-badge">View Case Study →</span></div></div>
+        <div class="pb"><div class="ptags"><span class="tag">Autonomous Agent</span><span class="tag">AI Research</span><span class="tag">Auto Reports</span></div><div class="ptt">Autonomous Research Agent</div><div class="pdd">An AI agent cutting research time by 80% with automated structured reports.</div><div class="pc-cta">View Case Study <span>→</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" style="padding:5rem 2rem;background:linear-gradient(180deg,transparent,rgba(124,58,237,.04),transparent);">
+  <div class="inner">
+    <p class="slb rv" style="text-align:center;">How It Works</p>
+    <h2 class="stl rv" style="text-align:center;margin-bottom:2.5rem;">From first call to running system</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem;margin-bottom:3rem;">
+      <div class="rv d1" style="position:relative;background:linear-gradient(135deg,rgba(124,58,237,.12),rgba(34,211,238,.06));border:1px solid rgba(167,139,250,.2);border-radius:24px;padding:2rem 1.75rem;overflow:hidden;transition:transform .3s,box-shadow .3s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 20px 40px rgba(124,58,237,.2)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="position:absolute;top:-18px;right:-10px;font-size:5rem;font-weight:900;color:rgba(167,139,250,.08);line-height:1;pointer-events:none;">01</div>
+        <div style="width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,rgba(124,58,237,.3),rgba(167,139,250,.2));border:1px solid rgba(167,139,250,.3);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.25rem;">🔍</div>
+        <div style="font-size:1rem;font-weight:800;margin-bottom:.5rem;color:var(--text);">Discovery Call</div>
+        <div style="font-size:.84rem;color:var(--muted);line-height:1.7;margin-bottom:1rem;">30 min — I map your bottlenecks and find the highest-ROI automation opportunities.</div>
+        <div style="display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;color:var(--cyan);background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.18);padding:.3rem .8rem;border-radius:999px;">✦ Free · No commitment</div>
+      </div>
+      <div class="rv d2" style="position:relative;background:linear-gradient(135deg,rgba(34,211,238,.08),rgba(96,165,250,.06));border:1px solid rgba(34,211,238,.18);border-radius:24px;padding:2rem 1.75rem;overflow:hidden;transition:transform .3s,box-shadow .3s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 20px 40px rgba(34,211,238,.15)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="position:absolute;top:-18px;right:-10px;font-size:5rem;font-weight:900;color:rgba(34,211,238,.07);line-height:1;pointer-events:none;">02</div>
+        <div style="width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,rgba(34,211,238,.2),rgba(96,165,250,.15));border:1px solid rgba(34,211,238,.25);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.25rem;">🗺️</div>
+        <div style="font-size:1rem;font-weight:800;margin-bottom:.5rem;color:var(--text);">Custom Roadmap</div>
+        <div style="font-size:.84rem;color:var(--muted);line-height:1.7;margin-bottom:1rem;">A tailored plan with expected results. You approve everything before I build a single thing.</div>
+        <div style="display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;color:var(--cyan);background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.18);padding:.3rem .8rem;border-radius:999px;">✦ Clear ROI before any work</div>
+      </div>
+      <div class="rv d3" style="position:relative;background:linear-gradient(135deg,rgba(96,165,250,.08),rgba(124,58,237,.08));border:1px solid rgba(96,165,250,.2);border-radius:24px;padding:2rem 1.75rem;overflow:hidden;transition:transform .3s,box-shadow .3s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 20px 40px rgba(96,165,250,.15)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="position:absolute;top:-18px;right:-10px;font-size:5rem;font-weight:900;color:rgba(96,165,250,.07);line-height:1;pointer-events:none;">03</div>
+        <div style="width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,rgba(96,165,250,.2),rgba(34,211,238,.12));border:1px solid rgba(96,165,250,.25);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.25rem;">⚙️</div>
+        <div style="font-size:1rem;font-weight:800;margin-bottom:.5rem;color:var(--text);">Build &amp; Test</div>
+        <div style="font-size:.84rem;color:var(--muted);line-height:1.7;margin-bottom:1rem;">I build, integrate, and stress-test every workflow. Live demo before final delivery.</div>
+        <div style="display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;color:var(--cyan);background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.18);padding:.3rem .8rem;border-radius:999px;">✦ Free revisions included</div>
+      </div>
+      <div class="rv d4" style="position:relative;background:linear-gradient(135deg,rgba(74,222,128,.07),rgba(34,211,238,.06));border:1px solid rgba(74,222,128,.2);border-radius:24px;padding:2rem 1.75rem;overflow:hidden;transition:transform .3s,box-shadow .3s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 20px 40px rgba(74,222,128,.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+        <div style="position:absolute;top:-18px;right:-10px;font-size:5rem;font-weight:900;color:rgba(74,222,128,.07);line-height:1;pointer-events:none;">04</div>
+        <div style="width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,rgba(74,222,128,.2),rgba(34,211,238,.1));border:1px solid rgba(74,222,128,.25);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.25rem;">🚀</div>
+        <div style="font-size:1rem;font-weight:800;margin-bottom:.5rem;color:var(--text);">Launch &amp; Support</div>
+        <div style="font-size:.84rem;color:var(--muted);line-height:1.7;margin-bottom:1rem;">We go live together. Full walkthrough + I stay available as your business grows.</div>
+        <div style="display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;color:#4ade80;background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.2);padding:.3rem .8rem;border-radius:999px;">✦ Ongoing support</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:1rem;margin:0 0 2rem;" class="rv">
+      <div style="flex:1;height:1px;background:var(--gb);"></div>
+      <span style="font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);font-weight:700;white-space:nowrap;">💼 What you get</span>
+      <div style="flex:1;height:1px;background:var(--gb);"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;">
+      <div class="rv d1" style="display:flex;gap:1.1rem;align-items:flex-start;background:var(--glass);border:1px solid var(--gb);border-radius:18px;padding:1.5rem;backdrop-filter:blur(10px);transition:transform .3s,border-color .3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='rgba(167,139,250,.35)'" onmouseout="this.style.transform='';this.style.borderColor=''">
+        <div style="width:42px;height:42px;flex-shrink:0;border-radius:12px;background:linear-gradient(135deg,rgba(124,58,237,.25),rgba(167,139,250,.15));display:flex;align-items:center;justify-content:center;font-size:1.2rem;">⚡</div>
+        <div><div style="font-size:.95rem;font-weight:800;margin-bottom:.3rem;color:var(--text);">Fully Built System</div><div style="font-size:.8rem;color:var(--muted);line-height:1.6;">Complete automation tailored to your workflow — scalable and easy to expand.</div></div>
+      </div>
+      <div class="rv d2" style="display:flex;gap:1.1rem;align-items:flex-start;background:var(--glass);border:1px solid var(--gb);border-radius:18px;padding:1.5rem;backdrop-filter:blur(10px);transition:transform .3s,border-color .3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='rgba(34,211,238,.3)'" onmouseout="this.style.transform='';this.style.borderColor=''">
+        <div style="width:42px;height:42px;flex-shrink:0;border-radius:12px;background:linear-gradient(135deg,rgba(34,211,238,.2),rgba(96,165,250,.12));display:flex;align-items:center;justify-content:center;font-size:1.2rem;">🔗</div>
+        <div><div style="font-size:.95rem;font-weight:800;margin-bottom:.3rem;color:var(--text);">Smart Integrations</div><div style="font-size:.8rem;color:var(--muted);line-height:1.6;">All your tools connected — CRM, APIs, Sheets, messaging. One unified flow.</div></div>
+      </div>
+      <div class="rv d3" style="display:flex;gap:1.1rem;align-items:flex-start;background:var(--glass);border:1px solid var(--gb);border-radius:18px;padding:1.5rem;backdrop-filter:blur(10px);transition:transform .3s,border-color .3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='rgba(251,191,36,.3)'" onmouseout="this.style.transform='';this.style.borderColor=''">
+        <div style="width:42px;height:42px;flex-shrink:0;border-radius:12px;background:linear-gradient(135deg,rgba(251,191,36,.2),rgba(245,158,11,.1));display:flex;align-items:center;justify-content:center;font-size:1.2rem;">🎥</div>
+        <div><div style="font-size:.95rem;font-weight:800;margin-bottom:.3rem;color:var(--text);">Video Walkthrough</div><div style="font-size:.8rem;color:var(--muted);line-height:1.6;">Step-by-step documentation so your team always knows how everything works.</div></div>
+      </div>
+      <div class="rv d4" style="display:flex;gap:1.1rem;align-items:flex-start;background:var(--glass);border:1px solid var(--gb);border-radius:18px;padding:1.5rem;backdrop-filter:blur(10px);transition:transform .3s,border-color .3s;" onmouseover="this.style.transform='translateY(-4px)';this.style.borderColor='rgba(74,222,128,.3)'" onmouseout="this.style.transform='';this.style.borderColor=''">
+        <div style="width:42px;height:42px;flex-shrink:0;border-radius:12px;background:linear-gradient(135deg,rgba(74,222,128,.2),rgba(34,211,238,.1));display:flex;align-items:center;justify-content:center;font-size:1.2rem;">📈</div>
+        <div><div style="font-size:.95rem;font-weight:800;margin-bottom:.3rem;color:var(--text);">Built to Scale</div><div style="font-size:.8rem;color:var(--muted);line-height:1.6;">Designed to grow with you — AI upgrade options ready whenever you need more power.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="inner">
+    <div class="cbox rv scale">
+      <div style="display:inline-flex;align-items:center;gap:8px;padding:.35rem 1rem;border-radius:999px;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.25);font-size:.72rem;font-weight:700;color:#4ade80;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.25rem;"><span style="width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;animation:blink 2s infinite;display:inline-block;"></span>Available for new projects</div>
+      <div class="ct">Stop losing time.<br/><span style="background:linear-gradient(135deg,var(--p),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Start running on autopilot.</span></div>
+      <p class="cs" style="font-size:1rem;max-width:480px;margin:1rem auto 2rem;">Every day without automation is another day of manual work, missed leads, and wasted hours. Let's build the system that runs your business — so you don't have to.</p>
+      <a href="https://calendly.com/bassammashal775/30min" target="_blank" style="display:inline-flex;align-items:center;gap:10px;padding:1rem 2.5rem;border-radius:999px;background:linear-gradient(135deg,var(--p2),#0e7490);color:#fff;text-decoration:none;font-size:1.05rem;font-weight:800;border:1px solid rgba(167,139,250,.3);transition:transform .2s,box-shadow .2s;margin-bottom:1.5rem;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 12px 40px rgba(124,58,237,.5)'" onmouseout="this.style.transform='';this.style.boxShadow=''">💬 Book a Free Strategy Call</a>
+      <div style="display:flex;align-items:center;gap:.5rem;justify-content:center;margin-bottom:2rem;font-size:.8rem;color:var(--muted);">or reach me on</div>
+      <div class="cl-wrap">
+        <a href="mailto:bassammashal775@gmail.com" class="cl">✉️ bassammashal775@gmail.com</a>
+        <a href="https://www.linkedin.com/in/bassam-mashal-19171b34b" target="_blank" class="cl">💼 LinkedIn</a>
+        <a href="https://wa.me/201015003686" target="_blank" class="cl">💬 WhatsApp</a>
+      </div>
+      <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--gb);display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;align-items:center;">
+        <div style="text-align:center;min-width:80px;"><div style="font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem;">Response time</div><div style="font-size:.95rem;font-weight:700;color:var(--cyan);">Within 24 hours</div></div>
+        <div style="width:1px;height:36px;background:var(--gb);flex-shrink:0;"></div>
+        <div style="text-align:center;min-width:80px;"><div style="font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem;">Availability</div><div style="font-size:.95rem;font-weight:700;color:#4ade80;">Open to projects</div></div>
+        <div style="width:1px;height:36px;background:var(--gb);flex-shrink:0;"></div>
+        <div style="text-align:center;min-width:80px;"><div style="font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem;">Time zone</div><div style="font-size:.95rem;font-weight:700;color:var(--p);">GMT+2 · Cairo</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Bassam Mashal · AI Automation Engineer · Built with precision</footer>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeOnBg(event)">
+  <div class="modal" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-hero"><div id="mImg" style="width:100%;height:100%;"></div><div class="modal-hero-overlay"></div></div>
+    <div class="modal-body">
+      <div class="modal-tags" id="mTags"></div>
+      <div class="modal-title" id="mTitle"></div>
+      <div class="modal-sub" id="mSub"></div>
+      <div class="cs-grid" id="mStats"></div>
+      <div class="cs-section"><div class="cs-section-title">Results</div><ul class="cs-list results" id="mResults"></ul></div>
+      <div class="cs-section"><div class="cs-section-title">The Problem</div><ul class="cs-list problem" id="mProblems"></ul></div>
+      <div class="cs-section"><div class="cs-section-title">The Solution</div><ul class="cs-list solution" id="mSolutions"></ul></div>
+      <div class="cs-section" id="mWorkflowSection">
+        <div class="cs-section-title">Workflow</div>
+        <div id="mWorkflow"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var workflowImgs={
+  p1:'https://i.ibb.co/xVkcjQx/Screenshot-2026-04-19-185212.png',
+  p2:'https://i.ibb.co/h1tbdThV/Screenshot-2026-04-19-185352.png',
+  p3:'https://i.ibb.co/hJg0zTGn/Screenshot-2026-04-19-185941.png'
+};
+
+var modalSVGs={
+  p1:'<svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;background:linear-gradient(135deg,#0c0f1e,#1a0a2e)"><defs><marker id="ma1" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a78bfa"/></marker></defs><rect x="20" y="90" width="80" height="36" rx="8" fill="rgba(124,58,237,.25)" stroke="#a78bfa" stroke-width="1.5"/><text x="60" y="112" text-anchor="middle" font-size="11" fill="#a78bfa" font-weight="700">Webhook</text><line x1="100" y1="108" x2="130" y2="108" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#ma1)"/><rect x="130" y="90" width="90" height="36" rx="8" fill="rgba(124,58,237,.2)" stroke="#a78bfa" stroke-width="1.5"/><text x="175" y="112" text-anchor="middle" font-size="11" fill="#a78bfa" font-weight="700">Normalize</text><line x1="220" y1="108" x2="250" y2="108" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#ma1)"/><rect x="250" y="90" width="90" height="36" rx="8" fill="rgba(34,211,238,.2)" stroke="#22d3ee" stroke-width="1.5"/><text x="295" y="107" text-anchor="middle" font-size="10" fill="#22d3ee" font-weight="700">AI Qualify</text><text x="295" y="120" text-anchor="middle" font-size="9" fill="#64748b">Intelligent</text><line x1="340" y1="108" x2="370" y2="108" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#ma1)"/><rect x="370" y="90" width="90" height="36" rx="8" fill="rgba(34,211,238,.2)" stroke="#22d3ee" stroke-width="1.5"/><text x="415" y="112" text-anchor="middle" font-size="11" fill="#22d3ee" font-weight="700">Score Lead</text><line x1="460" y1="100" x2="490" y2="70" stroke="#4ade80" stroke-width="1.5"/><line x1="460" y1="116" x2="490" y2="146" stroke="#fbbf24" stroke-width="1.5"/><rect x="490" y="52" width="90" height="34" rx="8" fill="rgba(74,222,128,.15)" stroke="#4ade80" stroke-width="1.5"/><text x="535" y="73" text-anchor="middle" font-size="11" fill="#4ade80" font-weight="700">Hot Email</text><rect x="490" y="128" width="90" height="34" rx="8" fill="rgba(251,191,36,.15)" stroke="#fbbf24" stroke-width="1.5"/><text x="535" y="149" text-anchor="middle" font-size="11" fill="#fbbf24" font-weight="700">Warm Email</text><line x1="580" y1="69" x2="610" y2="90" stroke="#4ade80" stroke-width="1.5" marker-end="url(#ma1)"/><line x1="580" y1="145" x2="610" y2="126" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#ma1)"/><rect x="610" y="90" width="90" height="36" rx="8" fill="rgba(124,58,237,.25)" stroke="#a78bfa" stroke-width="1.5"/><text x="655" y="107" text-anchor="middle" font-size="10" fill="#a78bfa" font-weight="700">CRM Sync</text><text x="655" y="120" text-anchor="middle" font-size="9" fill="#64748b">Airtable</text></svg>',
+  p2:'<svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;background:linear-gradient(135deg,#05070f,#0a1628)"><defs><marker id="ma2" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#22d3ee"/></marker></defs><rect x="20" y="90" width="80" height="36" rx="8" fill="rgba(34,211,238,.2)" stroke="#22d3ee" stroke-width="1.5"/><text x="60" y="112" text-anchor="middle" font-size="11" fill="#22d3ee" font-weight="700">Scheduler</text><line x1="100" y1="100" x2="130" y2="60" stroke="#22d3ee" stroke-width="1"/><line x1="100" y1="108" x2="130" y2="108" stroke="#22d3ee" stroke-width="1"/><line x1="100" y1="116" x2="130" y2="156" stroke="#22d3ee" stroke-width="1"/><rect x="130" y="42" width="90" height="34" rx="8" fill="rgba(96,165,250,.2)" stroke="#60a5fa" stroke-width="1.5"/><text x="175" y="63" text-anchor="middle" font-size="10" fill="#60a5fa" font-weight="700">Analytics</text><rect x="130" y="90" width="90" height="34" rx="8" fill="rgba(74,222,128,.15)" stroke="#4ade80" stroke-width="1.5"/><text x="175" y="111" text-anchor="middle" font-size="10" fill="#4ade80" font-weight="700">Sheets</text><rect x="130" y="138" width="90" height="34" rx="8" fill="rgba(251,191,36,.15)" stroke="#fbbf24" stroke-width="1.5"/><text x="175" y="159" text-anchor="middle" font-size="10" fill="#fbbf24" font-weight="700">HubSpot</text><line x1="220" y1="59" x2="280" y2="108" stroke="#60a5fa" stroke-width="1" marker-end="url(#ma2)"/><line x1="220" y1="107" x2="280" y2="108" stroke="#4ade80" stroke-width="1" marker-end="url(#ma2)"/><line x1="220" y1="155" x2="280" y2="108" stroke="#fbbf24" stroke-width="1" marker-end="url(#ma2)"/><rect x="280" y="90" width="90" height="36" rx="8" fill="rgba(124,58,237,.25)" stroke="#a78bfa" stroke-width="1.5"/><text x="325" y="107" text-anchor="middle" font-size="10" fill="#a78bfa" font-weight="700">Merge All</text><text x="325" y="120" text-anchor="middle" font-size="9" fill="#64748b">5 sources</text><line x1="370" y1="108" x2="400" y2="108" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#ma2)"/><rect x="400" y="90" width="90" height="36" rx="8" fill="rgba(124,58,237,.3)" stroke="#a78bfa" stroke-width="1.5"/><text x="445" y="107" text-anchor="middle" font-size="10" fill="#a78bfa" font-weight="700">AI Analysis</text><line x1="490" y1="108" x2="520" y2="108" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#ma2)"/><rect x="520" y="90" width="90" height="36" rx="8" fill="rgba(34,211,238,.2)" stroke="#22d3ee" stroke-width="1.5"/><text x="565" y="112" text-anchor="middle" font-size="10" fill="#22d3ee" font-weight="700">Format</text><line x1="610" y1="100" x2="640" y2="75" stroke="#22d3ee" stroke-width="1"/><line x1="610" y1="118" x2="640" y2="143" stroke="#22d3ee" stroke-width="1"/><rect x="640" y="58" width="80" height="30" rx="7" fill="rgba(96,165,250,.15)" stroke="#60a5fa" stroke-width="1.5"/><text x="680" y="77" text-anchor="middle" font-size="10" fill="#60a5fa" font-weight="700">Slack</text><rect x="640" y="128" width="80" height="30" rx="7" fill="rgba(74,222,128,.12)" stroke="#4ade80" stroke-width="1.5"/><text x="680" y="147" text-anchor="middle" font-size="10" fill="#4ade80" font-weight="700">Dashboard</text></svg>',
+  p3:'<svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;background:linear-gradient(135deg,#070510,#0f0a1e)"><defs><marker id="ma3" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a78bfa"/></marker></defs><rect x="20" y="90" width="80" height="36" rx="8" fill="rgba(34,211,238,.2)" stroke="#22d3ee" stroke-width="1.5"/><text x="60" y="107" text-anchor="middle" font-size="10" fill="#22d3ee" font-weight="700">Telegram</text><text x="60" y="120" text-anchor="middle" font-size="9" fill="#64748b">Trigger</text><line x1="100" y1="108" x2="130" y2="108" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#ma3)"/><rect x="130" y="90" width="85" height="36" rx="8" fill="rgba(124,58,237,.25)" stroke="#a78bfa" stroke-width="1.5"/><text x="172" y="112" text-anchor="middle" font-size="10" fill="#a78bfa" font-weight="700">Validate</text><line x1="215" y1="108" x2="245" y2="108" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#ma3)"/><rect x="245" y="72" width="100" height="72" rx="10" fill="rgba(124,58,237,.3)" stroke="#a78bfa" stroke-width="2"/><text x="295" y="100" text-anchor="middle" font-size="11" fill="#a78bfa" font-weight="700">AI Agent</text><text x="295" y="116" text-anchor="middle" font-size="9" fill="#94a3b8">Autonomous</text><line x1="345" y1="108" x2="480" y2="108" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#ma3)"/><rect x="480" y="90" width="85" height="36" rx="8" fill="rgba(74,222,128,.15)" stroke="#4ade80" stroke-width="1.5"/><text x="522" y="112" text-anchor="middle" font-size="10" fill="#4ade80" font-weight="700">Chunker</text><line x1="565" y1="108" x2="595" y2="108" stroke="#4ade80" stroke-width="1.5" marker-end="url(#ma3)"/><rect x="595" y="90" width="85" height="36" rx="8" fill="rgba(34,211,238,.2)" stroke="#22d3ee" stroke-width="1.5"/><text x="637" y="112" text-anchor="middle" font-size="10" fill="#22d3ee" font-weight="700">Send Report</text><line x1="680" y1="98" x2="710" y2="78" stroke="#22d3ee" stroke-width="1"/><line x1="680" y1="118" x2="710" y2="138" stroke="#22d3ee" stroke-width="1"/><rect x="710" y="62" width="75" height="28" rx="6" fill="rgba(124,58,237,.2)" stroke="#a78bfa" stroke-width="1"/><text x="747" y="80" text-anchor="middle" font-size="9" fill="#a78bfa">Notion</text><rect x="710" y="122" width="75" height="28" rx="6" fill="rgba(74,222,128,.12)" stroke="#4ade80" stroke-width="1"/><text x="747" y="140" text-anchor="middle" font-size="9" fill="#4ade80">Sheets</text></svg>'
+};
+
+var projects={
+  p1:{tags:['35% More Leads','80% Less Work','Zero Manual Effort'],title:'AI-Powered Lead Nurturing System',sub:'Automated follow-ups that increased lead response rate by 35%',stats:[{num:'10+',label:'Hours saved per week'},{num:'+35%',label:'Lead response rate'},{num:'80%',label:'Less manual work'}],results:['Saved 10+ hours/week on manual follow-up tasks','Increased lead response rate by 35%','Reduced manual email work by 80%','Synced all lead data to CRM automatically'],problems:['Leads were not being followed up consistently','Manual emails were wasting the team time','Missed opportunities due to delayed responses','No system to track lead status or score'],solutions:['Captures leads automatically from all sources via webhook','Intelligently scores and qualifies every lead using AI','Sends fully personalized AI-written emails automatically','Schedules smart follow-ups based on lead priority','Syncs everything with CRM in real time']},
+  p2:{tags:['5+ Sources Unified','Daily Auto-Reports','0 Manual Hours'],title:'BI Pipeline Automation',sub:'Daily business intelligence reports from 5+ sources delivered automatically',stats:[{num:'5+',label:'Data sources merged'},{num:'100%',label:'Report accuracy'},{num:'0',label:'Manual hours daily'}],results:['Eliminated daily manual report compilation entirely','Delivered reports to Slack and dashboards every morning','Merged 5+ data sources into one clean view','Freed up 2+ hours per day for the analytics team'],problems:['Reports were built manually every day','Data lived in 5 different tools with no single view','Errors crept in due to manual copy-paste processes','Leadership lacked timely data for decisions'],solutions:['Scheduled trigger pulls data from all sources daily','Merges Google Analytics, Sheets, MySQL, HubSpot and Stripe','AI analyzes combined data and highlights key insights','Formats and pushes clean reports to Slack and dashboards','Error alerts fire automatically if any source fails']},
+  p3:{tags:['80% Faster Research','Reports in 3 min','Available 24/7'],title:'Autonomous Research Agent',sub:'An AI agent that researches, summarizes, and delivers structured reports',stats:[{num:'80%',label:'Research time saved'},{num:'3min',label:'Full report delivery'},{num:'24/7',label:'Always available'}],results:['Cut research time by 80% per task','Full structured reports delivered in under 3 minutes','Available 24/7 via Telegram','Archives all research to Google Sheets and Notion automatically'],problems:['Research tasks took hours of manual browsing','No consistent format for reports across the team','Findings were scattered and hard to retrieve later','High cost of outsourcing research work'],solutions:['Telegram trigger receives research requests instantly','AI autonomously plans and executes multi-step web research','Web scraper and search tools gather real-time data','Agent summarizes findings into structured reports','Archives everything to Google Sheets and Notion automatically']}
+};
+
+function openModal(id){
+  var p=projects[id];
+  document.getElementById('mImg').innerHTML=modalSVGs[id];
+  document.getElementById('mTitle').textContent=p.title;
+  document.getElementById('mSub').textContent=p.sub;
+  document.getElementById('mTags').innerHTML=p.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join('');
+  document.getElementById('mStats').innerHTML=p.stats.map(function(s){return '<div class="cs-stat"><div class="cs-stat-num">'+s.num+'</div><div class="cs-stat-label">'+s.label+'</div></div>';}).join('');
+  document.getElementById('mResults').innerHTML=p.results.map(function(r){return '<li>'+r+'</li>';}).join('');
+  document.getElementById('mProblems').innerHTML=p.problems.map(function(r){return '<li>'+r+'</li>';}).join('');
+  document.getElementById('mSolutions').innerHTML=p.solutions.map(function(r){return '<li>'+r+'</li>';}).join('');
+  document.getElementById('mWorkflow').innerHTML='<a href="'+workflowImgs[id]+'" target="_blank" style="display:inline-flex;align-items:center;gap:10px;padding:.85rem 1.75rem;border-radius:12px;background:rgba(124,58,237,.12);border:1px solid rgba(167,139,250,.25);color:var(--p);text-decoration:none;font-size:.88rem;font-weight:700;transition:background .2s,transform .2s;" onmouseover="this.style.background=\'rgba(124,58,237,.22)\';this.style.transform=\'translateY(-2px)\'" onmouseout="this.style.background=\'rgba(124,58,237,.12)\';this.style.transform=\'\'">🔗 View Full Workflow ↗</a>';
+  document.getElementById('modalBox').scrollTop=0;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow='';}
+function closeOnBg(e){if(e.target===document.getElementById('modalOverlay'))closeModal();}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+
+(function(){var el=document.getElementById('navName');var name='Bassam Mashal';var i=0;function type(){if(i<=name.length){el.textContent=name.slice(0,i);i++;setTimeout(type,70);}}setTimeout(type,400);})();
+
+var renderer=new THREE.WebGLRenderer({canvas:document.getElementById('c3d'),alpha:true,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+var scene=new THREE.Scene();
+var cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,1000);
+cam.position.set(0,0,5);
+var tkG=new THREE.TorusKnotGeometry(1.2,.35,180,20,2,3);
+var tk=new THREE.Mesh(tkG,new THREE.MeshStandardMaterial({color:0x7c3aed,metalness:.85,roughness:.12,emissive:0x3b0764,emissiveIntensity:.45}));
+var tkW=new THREE.Mesh(tkG,new THREE.MeshBasicMaterial({color:0xa78bfa,wireframe:true,opacity:.12,transparent:true}));
+function tkPos(){var w=innerWidth;if(w<600){tk.position.set(0,1.2,-1.5);tk.scale.setScalar(.6);}else if(w<900){tk.position.set(2,0,-1);tk.scale.setScalar(.8);}else{tk.position.set(3.5,0,-1);tk.scale.setScalar(1);}tkW.position.copy(tk.position);tkW.scale.copy(tk.scale);}
+tkPos();scene.add(tk);scene.add(tkW);
+var cols=[0x7c3aed,0x22d3ee,0x60a5fa,0xa78bfa,0x06b6d4];
+var spheres=[];
+for(var i=0;i<20;i++){
+  var r=.04+Math.random()*.13;
+  var s=new THREE.Mesh(new THREE.SphereGeometry(r,12,12),new THREE.MeshStandardMaterial({color:cols[i%5],metalness:.9,roughness:.1,emissive:cols[i%5],emissiveIntensity:.3}));
+  s.position.set((Math.random()-.5)*16,(Math.random()-.5)*10,(Math.random()-.5)*4-2);
+  s.userData={ox:s.position.x,oy:s.position.y,phase:Math.random()*Math.PI*2,spd:.3+Math.random()*.7};
+  scene.add(s);spheres.push(s);
+}
+scene.add(new THREE.AmbientLight(0xffffff,.3));
+var l1=new THREE.PointLight(0x7c3aed,3,20);l1.position.set(2,2,3);scene.add(l1);
+var l2=new THREE.PointLight(0x22d3ee,2,15);l2.position.set(-3,-1,2);scene.add(l2);
+var mx=0,my=0,sy=0,t=0;
+document.addEventListener('mousemove',function(e){mx=(e.clientX/innerWidth-.5)*2;my=(e.clientY/innerHeight-.5)*2;});
+window.addEventListener('scroll',function(){sy=scrollY;});
+(function loop(){
+  requestAnimationFrame(loop);t+=.008;
+  tk.rotation.x+=.004;tk.rotation.y+=.007;
+  tkW.rotation.copy(tk.rotation);
+  tk.position.y=mx*.3+Math.sin(t*.5)*.15;
+  tk.position.z=(innerWidth<600?-1.5:-1)-sy*.003;
+  tkW.position.copy(tk.position);
+  spheres.forEach(function(s){s.position.y=s.userData.oy+Math.sin(t*s.userData.spd+s.userData.phase)*.4;s.position.x=s.userData.ox+Math.cos(t*s.userData.spd*.7+s.userData.phase)*.25;});
+  cam.position.x+=(mx*.3-cam.position.x)*.04;
+  cam.position.y+=(-my*.2-cam.position.y)*.04;
+  cam.lookAt(0,0,0);
+  l1.intensity=2.5+Math.sin(t*1.5)*.8;
+  renderer.render(scene,cam);
+})();
+window.addEventListener('resize',function(){cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);tkPos();});
+
+var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){obs.observe(el);});
+
+function buildChart(){
+  var svg=document.getElementById('profitChart'),W=800,H=240,pad={t:20,r:20,b:40,l:50};
+  var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var rev=[18,20,19,22,38,55,72,88,105,122,140,160],eff=[90,88,86,85,60,45,35,28,22,18,15,12],maxV=180;
+  var xS=function(i){return pad.l+(i/(months.length-1))*(W-pad.l-pad.r);};
+  var yS=function(v){return pad.t+(1-v/maxV)*(H-pad.t-pad.b);};
+  var html='<defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a78bfa" stop-opacity="0.3"/><stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/></linearGradient><linearGradient id="gr2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f87171" stop-opacity="0.2"/><stop offset="100%" stop-color="#f87171" stop-opacity="0"/></linearGradient></defs>';
+  [0,45,90,135,180].forEach(function(v){var y=yS(v);html+='<line x1="'+pad.l+'" y1="'+y+'" x2="'+(W-pad.r)+'" y2="'+y+'" stroke="rgba(255,255,255,0.06)" stroke-width="1"/><text x="'+(pad.l-8)+'" y="'+(y+4)+'" text-anchor="end" font-size="10" fill="#64748b">'+v+'%</text>';});
+  var xA=xS(4);
+  html+='<line x1="'+xA+'" y1="'+pad.t+'" x2="'+xA+'" y2="'+(H-pad.b)+'" stroke="rgba(34,211,238,0.4)" stroke-width="1.5" stroke-dasharray="5,4"/><text x="'+(xA+6)+'" y="'+(pad.t+14)+'" font-size="10" fill="#22d3ee" font-weight="600">Automation starts</text>';
+  var rP=rev.map(function(v,i){return (i===0?'M':'L')+xS(i)+','+yS(v);}).join(' ');
+  var eP=eff.map(function(v,i){return (i===0?'M':'L')+xS(i)+','+yS(v);}).join(' ');
+  html+='<path d="'+rP+' L'+xS(11)+','+yS(0)+' L'+xS(0)+','+yS(0)+' Z" fill="url(#gr)"/>';
+  html+='<path d="'+eP+' L'+xS(11)+','+yS(0)+' L'+xS(0)+','+yS(0)+' Z" fill="url(#gr2)"/>';
+  var rL=rev.map(function(v,i){return i===0?0:Math.hypot(xS(i)-xS(i-1),yS(v)-yS(rev[i-1]));}).reduce(function(a,b){return a+b;},0);
+  var eL=eff.map(function(v,i){return i===0?0:Math.hypot(xS(i)-xS(i-1),yS(v)-yS(eff[i-1]));}).reduce(function(a,b){return a+b;},0);
+  html+='<path id="revLine" d="'+rP+'" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+rL+'" stroke-dashoffset="'+rL+'" style="transition:stroke-dashoffset 2s cubic-bezier(0.4,0,0.2,1)"/>';
+  html+='<path id="effLine" d="'+eP+'" fill="none" stroke="#f87171" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+eL+'" stroke-dashoffset="'+eL+'" style="transition:stroke-dashoffset 2.2s cubic-bezier(0.4,0,0.2,1) 0.2s"/>';
+  rev.forEach(function(v,i){html+='<circle cx="'+xS(i)+'" cy="'+yS(v)+'" r="4" fill="#a78bfa" stroke="#05070f" stroke-width="2" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.2s" begin="'+(0.3+i*0.15)+'s" fill="freeze"/></circle>';});
+  months.forEach(function(m,i){html+='<text x="'+xS(i)+'" y="'+(H-pad.b+18)+'" text-anchor="middle" font-size="10" fill="#64748b">'+m+'</text>';});
+  svg.innerHTML=html;
+}
+var cObs=new IntersectionObserver(function(entries){
+  if(entries[0].isIntersecting){buildChart();setTimeout(function(){var rl=document.getElementById('revLine'),el=document.getElementById('effLine');if(rl)rl.style.strokeDashoffset='0';if(el)el.style.strokeDashoffset='0';},100);cObs.disconnect();}
+},{threshold:.2});
+cObs.observe(document.getElementById('impact'));
+
+var ctObs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(!e.isIntersecting)return;
+    e.target.querySelectorAll('.kpi-num').forEach(function(el){
+      var target=parseInt(el.dataset.target)||0,suffix=el.dataset.suffix||'',prefix=el.dataset.prefix||'';
+      if(prefix){el.textContent=prefix;return;}
+      var st=null,dur=1800;
+      function step(ts){if(!st)st=ts;var prog=Math.min((ts-st)/dur,1),ease=1-Math.pow(1-prog,3);el.textContent=Math.round(ease*target)+suffix;if(prog<1)requestAnimationFrame(step);}
+      requestAnimationFrame(step);
+    });
+    ctObs.unobserve(e.target);
+  });
+},{threshold:.3});
+ctObs.observe(document.querySelector('#impact'));
+</script>
+</body>
+</html>
